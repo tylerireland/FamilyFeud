@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<title>Family Feud Buzzer</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			user-select: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+		body {
+			width: 100vw;
+			height: 100vh;
+			background-color: #111;
+			background-image: url('/ButtonBackground.png');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+		.buzzer-btn {
+			width: 65vw;
+			max-width: 400px;
+			height: auto;
+			cursor: pointer;
+			filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+			transition: transform 0.08s ease, opacity 0.15s ease, filter 0.15s ease;
+		}
+		.buzzer-btn:active {
+			transform: scale(0.93);
+		}
+		.buzzer-btn.locked {
+			opacity: 0.35;
+			pointer-events: none;
+			cursor: default;
+		}
+		.buzzer-btn.winner {
+			opacity: 1;
+			pointer-events: none;
+			transform: scale(1.07);
+			filter: brightness(1.35) drop-shadow(0 0 32px rgba(255, 255, 255, 0.95));
+		}
+	</style>
+</head>
+<body>
+	<img id="buzzer" src="/OrangeButton.png" alt="Buzzer" class="buzzer-btn" onclick="buzz()">
+
+	<script>
+		const isPlayerTwo = window.location.pathname.includes('p2');
+		const buzzRoute = isPlayerTwo ? '/buzz2' : '/buzz1';
+		const btn = document.getElementById('buzzer');
+
+		if (isPlayerTwo) {
+			btn.src = '/BlueButton.png';
+		}
+
+		let localLock = false;
+
+		function buzz() {
+			if (localLock) return;
+			localLock = true;
+
+			fetch(buzzRoute)
+				.then(res => res.text())
+				.then(result => {
+					if (result === 'WIN') {
+						btn.classList.add('winner');
+					} else {
+						btn.classList.add('locked');
+					}
+				});
+		}
+
+		setInterval(() => {
+			fetch('/status')
+				.then(res => res.text())
+				.then(state => {
+					if (state === 'READY') {
+						localLock = false;
+						btn.classList.remove('winner', 'locked');
+					} else if (state === 'LOCKED' && !btn.classList.contains('winner')) {
+						localLock = true;
+						btn.classList.add('locked');
+					}
+				});
+		}, 300);
+	</script>
+</body>
+</html>

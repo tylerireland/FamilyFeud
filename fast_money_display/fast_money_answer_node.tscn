@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bsmgx3wwprcqe"]
+
+[ext_resource type="Script" uid="uid://c6v87xchrmwt8" path="res://fast_money_display/fast_money_answer_node.gd" id="1_2hov7"]
+[ext_resource type="LabelSettings" uid="uid://dngyckrbyogys" path="res://fast_money_display/fast_money_font.tres" id="2_2bhvx"]
+
+[node name="FastMoneyAnswerNode" type="Node2D" unique_id=4820048]
+script = ExtResource("1_2hov7")
+
+[node name="Label" type="Label" parent="." unique_id=1702783945]
+offset_left = -488.0
+offset_top = -100.0
+offset_right = 536.0
+offset_bottom = 141.0
+text = "HAMMER"
+label_settings = ExtResource("2_2bhvx")
+horizontal_alignment = 1

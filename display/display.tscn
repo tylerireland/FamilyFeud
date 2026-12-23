@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cdvj2oi1egwco"]
+
+[ext_resource type="Script" uid="uid://cem6mcyis7vmc" path="res://display/display.gd" id="1_64qyd"]
+[ext_resource type="Texture2D" uid="uid://3cskb6ltlomc" path="res://assets/GameBoard.png" id="2_fhfuc"]
+[ext_resource type="PackedScene" uid="uid://byqkfk88ikqkc" path="res://display/answer_node/answer_node.tscn" id="3_55d3c"]
+[ext_resource type="Texture2D" uid="uid://cuv7rfkrvgynx" path="res://assets/RedX.png" id="3_dior2"]
+[ext_resource type="Texture2D" uid="uid://bm1ku4wv8m22g" path="res://assets/2.png" id="4_dke27"]
+[ext_resource type="Texture2D" uid="uid://d0w0p4dn0qgch" path="res://assets/1.png" id="4_hxpuh"]
+[ext_resource type="Texture2D" uid="uid://cx0olevly8h40" path="res://assets/3.png" id="6_dior2"]
+[ext_resource type="Texture2D" uid="uid://ssuqs57gfw1n" path="res://assets/4.png" id="7_ce8su"]
+[ext_resource type="Texture2D" uid="uid://b01yqwl3v7vy1" path="res://assets/5.png" id="8_5kmat"]
+[ext_resource type="Texture2D" uid="uid://dpov52jgu8opy" path="res://assets/6.png" id="9_icw6y"]
+[ext_resource type="Texture2D" uid="uid://mvexl8u6iwqj" path="res://assets/7.png" id="10_xn3et"]
+[ext_resource type="Texture2D" uid="uid://b85x32ojtx0ml" path="res://assets/8.png" id="11_wjotf"]
+
+[node name="Display" type="CanvasLayer" unique_id=2093579112]
+script = ExtResource("1_64qyd")
+
+[node name="Control" type="Control" parent="." unique_id=32441891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1423829680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fhfuc")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Marker2D" type="Marker2D" parent="Control/TextureRect" unique_id=474606394]
+position = Vector2(540, 110)
+
+[node name="Marker2D2" type="Marker2D" parent="Control/TextureRect" unique_id=1065772650]
+position = Vector2(541, 326)
+
+[node name="Marker2D3" type="Marker2D" parent="Control/TextureRect" unique_id=1704561321]
+position = Vector2(540, 534)
+
+[node name="Marker2D4" type="Marker2D" parent="Control/TextureRect" unique_id=1213445097]
+position = Vector2(538, 755)
+
+[node name="Marker2D5" type="Marker2D" parent="Control/TextureRect" unique_id=318692753]
+position = Vector2(1436, 110)
+
+[node name="Marker2D6" type="Marker2D" parent="Control/TextureRect" unique_id=737999025]
+position = Vector2(1437, 326)
+
+[node name="Marker2D7" type="Marker2D" parent="Control/TextureRect" unique_id=833125439]
+position = Vector2(1436, 534)
+
+[node name="Marker2D8" type="Marker2D" parent="Control/TextureRect" unique_id=1229771437]
+position = Vector2(1434, 755)
+
+[node name="AnswerNodes" type="Node2D" parent="." unique_id=1993895061]
+position = Vector2(0, 2)
+
+[node name="Answer1" parent="AnswerNodes" unique_id=788960740 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("4_hxpuh")
+position_marker = NodePath("../../Control/TextureRect/Marker2D")
+
+[node name="Answer2" parent="AnswerNodes" unique_id=1603106989 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("4_dke27")
+position_marker = NodePath("../../Control/TextureRect/Marker2D2")
+
+[node name="Answer3" parent="AnswerNodes" unique_id=493546907 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("6_dior2")
+position_marker = NodePath("../../Control/TextureRect/Marker2D3")
+
+[node name="Answer4" parent="AnswerNodes" unique_id=1360198284 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("7_ce8su")
+position_marker = NodePath("../../Control/TextureRect/Marker2D4")
+
+[node name="Answer5" parent="AnswerNodes" unique_id=1556095316 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("8_5kmat")
+position_marker = NodePath("../../Control/TextureRect/Marker2D5")
+
+[node name="Answer6" parent="AnswerNodes" unique_id=1847038771 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("9_icw6y")
+position_marker = NodePath("../../Control/TextureRect/Marker2D6")
+
+[node name="Answer7" parent="AnswerNodes" unique_id=1201343045 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("10_xn3et")
+position_marker = NodePath("../../Control/TextureRect/Marker2D7")
+
+[node name="Answer8" parent="AnswerNodes" unique_id=827864258 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_55d3c")]
+scale = Vector2(0.75, 0.75)
+number_sprite = ExtResource("11_wjotf")
+position_marker = NodePath("../../Control/TextureRect/Marker2D8")
+
+[node name="RedXs" type="Node2D" parent="." unique_id=1490356041]
+position = Vector2(0, 113)
+
+[node name="RedX1" type="Sprite2D" parent="RedXs" unique_id=581711451]
+visible = false
+position = Vector2(77, 125)
+scale = Vector2(0.1178765, 0.16020028)
+texture = ExtResource("3_dior2")
+
+[node name="RedX2" type="Sprite2D" parent="RedXs" unique_id=553277220]
+visible = false
+position = Vector2(75, 326)
+scale = Vector2(0.1178765, 0.16020028)
+texture = ExtResource("3_dior2")
+
+[node name="RedX3" type="Sprite2D" parent="RedXs" unique_id=960431639]
+visible = false
+position = Vector2(77.00001, 533)
+scale = Vector2(0.1178765, 0.16020028)
+texture = ExtResource("3_dior2")

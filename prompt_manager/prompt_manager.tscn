@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://biqrve85eqpt2"]
+
+[ext_resource type="Script" uid="uid://dyryftl2xri14" path="res://prompt_manager/prompt_manager.gd" id="1_gs8q3"]
+
+[node name="PromptManager" type="Node" unique_id=396503952]
+script = ExtResource("1_gs8q3")

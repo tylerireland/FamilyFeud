@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://drain5cp4o6c6"]
+
+[ext_resource type="Texture2D" uid="uid://bmvcpbtt177yx" path="res://assets/FastMoney.png" id="1_a650o"]
+[ext_resource type="Script" uid="uid://cfixu63il2v4t" path="res://fast_money_display/fast_money_display.gd" id="1_cte62"]
+[ext_resource type="PackedScene" uid="uid://bsmgx3wwprcqe" path="res://fast_money_display/fast_money_answer_node.tscn" id="3_cte62"]
+[ext_resource type="LabelSettings" uid="uid://dngyckrbyogys" path="res://fast_money_display/fast_money_font.tres" id="3_tfuhw"]
+[ext_resource type="PackedScene" uid="uid://cf6p0ng2elwpp" path="res://fast_money_display/fast_money_value_node.tscn" id="4_revve"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_revve"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_tfuhw"]
+font_size = 150
+
+[node name="FastMoneyDisplay" type="CanvasLayer" unique_id=1127778311]
+script = ExtResource("1_cte62")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=827522623]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_a650o")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="AnswerMarkers" type="Node2D" parent="TextureRect" unique_id=838370970]
+
+[node name="Marker1" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=484639763]
+position = Vector2(405, 210)
+
+[node name="Marker2" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=187254297]
+position = Vector2(411, 361)
+
+[node name="Marker3" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=219964236]
+position = Vector2(409, 508)
+
+[node name="Marker4" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1727831996]
+position = Vector2(399, 660)
+
+[node name="Marker5" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1681404441]
+position = Vector2(403, 804)
+
+[node name="Marker6" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1907563764]
+position = Vector2(1241, 210)
+
+[node name="Marker7" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1579675037]
+position = Vector2(1237, 361)
+
+[node name="Marker8" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1150312260]
+position = Vector2(1238, 503)
+
+[node name="Marker9" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1247838607]
+position = Vector2(1233, 651)
+
+[node name="Marker10" type="Marker2D" parent="TextureRect/AnswerMarkers" unique_id=1523305432]
+position = Vector2(1238, 803)
+
+[node name="ValueMarkers" type="Node2D" parent="TextureRect" unique_id=1683485210]
+
+[node name="Marker1" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=1237680363]
+position = Vector2(915, 210)
+
+[node name="Marker2" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=307116466]
+position = Vector2(913, 361)
+
+[node name="Marker3" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=362008719]
+position = Vector2(911, 508)
+
+[node name="Marker4" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=985791162]
+position = Vector2(910, 660)
+
+[node name="Marker5" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=1782948533]
+position = Vector2(913, 804)
+
+[node name="Marker6" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=987577831]
+position = Vector2(1753, 210)
+
+[node name="Marker7" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=1512382067]
+position = Vector2(1757, 361)
+
+[node name="Marker8" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=1474656058]
+position = Vector2(1758, 503)
+
+[node name="Marker9" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=477642802]
+position = Vector2(1753, 651)
+
+[node name="Marker10" type="Marker2D" parent="TextureRect/ValueMarkers" unique_id=592489612]
+position = Vector2(1758, 803)
+
+[node name="TotalLabel" type="Label" parent="TextureRect" unique_id=1662402967]
+layout_mode = 0
+offset_left = 1396.0
+offset_top = 863.0
+offset_right = 1677.0
+offset_bottom = 987.0
+text = "TOTAL"
+label_settings = SubResource("LabelSettings_revve")
+
+[node name="TotalValue" type="Label" parent="TextureRect" unique_id=1772774226]
+layout_mode = 0
+offset_left = 1544.0
+offset_top = 845.0
+offset_right = 1825.0
+offset_bottom = 969.0
+text = "0"
+label_settings = ExtResource("3_tfuhw")
+horizontal_alignment = 2
+
+[node name="CountdownLabel" type="Label" parent="TextureRect" unique_id=930939713]
+layout_mode = 0
+offset_left = 908.0
+offset_top = 879.0
+offset_right = 1080.0
+offset_bottom = 1084.0
+text = "20"
+label_settings = SubResource("LabelSettings_tfuhw")
+horizontal_alignment = 1
+
+[node name="AnswerNodes" type="Node2D" parent="." unique_id=2056076285]
+
+[node name="FastMoneyAnswer1" parent="AnswerNodes" unique_id=4820048 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker1")
+
+[node name="FastMoneyAnswer2" parent="AnswerNodes" unique_id=827942438 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker2")
+
+[node name="FastMoneyAnswer3" parent="AnswerNodes" unique_id=2103321542 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker3")
+
+[node name="FastMoneyAnswer4" parent="AnswerNodes" unique_id=86024934 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker4")
+
+[node name="FastMoneyAnswer5" parent="AnswerNodes" unique_id=900010573 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker5")
+
+[node name="FastMoneyAnswer6" parent="AnswerNodes" unique_id=1725782559 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker6")
+
+[node name="FastMoneyAnswer7" parent="AnswerNodes" unique_id=1245243132 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker7")
+
+[node name="FastMoneyAnswer8" parent="AnswerNodes" unique_id=1335159715 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker8")
+
+[node name="FastMoneyAnswer9" parent="AnswerNodes" unique_id=238330590 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker9")
+
+[node name="FastMoneyAnswer10" parent="AnswerNodes" unique_id=1783226206 node_paths=PackedStringArray("position_marker") instance=ExtResource("3_cte62")]
+position_marker = NodePath("../../TextureRect/AnswerMarkers/Marker10")
+
+[node name="TotalNode" parent="AnswerNodes" unique_id=850210367 instance=ExtResource("3_cte62")]
+
+[node name="ValueNodes" type="Node2D" parent="." unique_id=1094100469]
+
+[node name="ValueNode1" parent="ValueNodes" unique_id=2084818284 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker1")
+
+[node name="ValueNode2" parent="ValueNodes" unique_id=1540281180 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker2")
+
+[node name="ValueNode3" parent="ValueNodes" unique_id=1734174894 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker3")
+
+[node name="ValueNode4" parent="ValueNodes" unique_id=1557937273 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker4")
+
+[node name="ValueNode5" parent="ValueNodes" unique_id=35721892 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker5")
+
+[node name="ValueNode6" parent="ValueNodes" unique_id=2083475308 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker6")
+
+[node name="ValueNode7" parent="ValueNodes" unique_id=820408549 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker7")
+
+[node name="ValueNode8" parent="ValueNodes" unique_id=1341471770 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker8")
+
+[node name="ValueNode9" parent="ValueNodes" unique_id=565526299 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker9")
+
+[node name="ValueNode10" parent="ValueNodes" unique_id=1695224183 node_paths=PackedStringArray("position_marker") instance=ExtResource("4_revve")]
+position_marker = NodePath("../../TextureRect/ValueMarkers/Marker10")
+
+[node name="TotalValueNode" parent="ValueNodes" unique_id=1319393754 instance=ExtResource("4_revve")]

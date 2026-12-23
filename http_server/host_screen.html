@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<title>Family Feud Host Board</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			user-select: none;
+			-webkit-tap-highlight-color: transparent;
+			touch-action: manipulation;
+		}
+		body {
+			width: 100vw;
+			height: 100vh;
+			background-color: #111;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		/* Locks container to the exact 16:9 proportions of your background image */
+		.board-container {
+			position: relative;
+			width: 100vw;
+			height: 56.25vw; /* 16:9 ratio */
+			max-height: 100vh;
+			max-width: 177.78vh; /* 16:9 ratio */
+			background-image: url('/HostBackground.png');
+			background-size: 100% 100%;
+			background-repeat: no-repeat;
+		}
+		/* Positioned directly over the 8 blue rectangles in your image */
+		.slots-grid {
+			position: absolute;
+			top: 3.8%;
+			left: 7.8%;
+			width: 86.7%;
+			height: 73.8%;
+			display: grid;
+			/* 2 columns ordered top-to-bottom (1-4 left, 5-8 right) */
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: repeat(4, 1fr);
+			grid-auto-flow: column;
+			column-gap: 2.3%;
+			row-gap: 3.1%;
+		}
+		.slot-btn {
+			width: 100%;
+			height: 100%;
+			background: transparent;
+			border: none;
+			color: white;
+			font-size: clamp(14px, 2.3vw, 30px);
+			font-weight: 900;
+			text-transform: uppercase;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+			cursor: pointer;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 0 5%;
+			transition: background-color 0.12s ease, transform 0.08s ease;
+		}
+		/* Subtle highlight when hovering or tapping a slot */
+		.slot-btn:hover {
+			background-color: rgba(255, 255, 255, 0.14);
+		}
+		.slot-btn:active {
+			transform: scale(0.98);
+		}
+		/* Visual indicator after the host has already revealed that answer */
+		.slot-btn.revealed {
+			background-color: rgba(0, 0, 0, 0.45);
+			color: #ffd700;
+		}
+		/* Bottom corners for Win, Fast Money, and Red X */
+		.action-btn {
+			position: absolute;
+			bottom: 2.2%;
+			height: 16%;
+			aspect-ratio: 1 / 1;
+			background: transparent;
+			border: none;
+			padding: 0;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: transform 0.1s ease, filter 0.12s ease;
+		}
+		.action-btn.win-btn {
+			left: 7.8%;
+		}
+		.action-btn.fast-money-btn {
+			left: 18.2%;
+		}
+		.action-btn.strike-btn {
+			right: 5.5%;
+		}
+		.action-btn img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+			filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+		}
+		.action-btn:hover {
+			transform: scale(1.06);
+		}
+		.action-btn:active {
+			transform: scale(0.94);
+		}
+		.action-btn.triggered {
+			filter: brightness(0.75);
+		}
+		/* Blue prompt question box centered between Fast Money and Red X */
+		.prompt-box {
+			position: absolute;
+			bottom: 2.2%;
+			left: 29%;
+			right: 16.8%;
+			height: 16%;
+			background: linear-gradient(180deg, #1b5fc9 0%, #0d3a8a 100%);
+			border: 3px solid #7ab3ff;
+			border-radius: 14px;
+			box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.7);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 0.6% 2.2%;
+			overflow: hidden;
+		}
+		.prompt-text {
+			color: #ffffff;
+			font-size: clamp(12px, 1.85vw, 26px);
+			font-weight: 800;
+			line-height: 1.2;
+			text-transform: uppercase;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			word-break: break-word;
+		}
+	</style>
+</head>
+<body>
+	<div class="board-container">
+		<div class="slots-grid" id="grid">
+			<!-- 8 transparent buttons aligned over the blue rectangles (1-4 left column, 5-8 right column) -->
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER ONE</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER TWO</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER THREE</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER FOUR</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER FIVE</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER SIX</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER SEVEN</span></button>
+			<button type="button" class="slot-btn"><span class="ans-text">ANSWER EIGHT</span></button>
+		</div>
+
+		<button type="button" class="action-btn win-btn" aria-label="Win">
+			<img src="/WinButton.png" alt="Win">
+		</button>
+
+		<button type="button" class="action-btn fast-money-btn" aria-label="Fast Money">
+			<img src="/FastMoneyButton.png" alt="Fast Money">
+		</button>
+
+		<div class="prompt-box">
+			<span class="prompt-text" id="prompt-text">WAITING FOR PROMPT...</span>
+		</div>
+
+		<button type="button" class="action-btn strike-btn" aria-label="Red X">
+			<img src="/RedXButton.png" alt="Red X">
+		</button>
+	</div>
+
+	<script>
+		let lastVersion = -1;
+		const LOCK_MS = 450;
+
+		async function fireEndpoint(url, btn, onDoneClass, reloadAfter = false) {
+			if (!btn || btn.dataset.busy === '1') return;
+			btn.dataset.busy = '1';
+			btn.disabled = true;
+
+			if (onDoneClass) {
+				btn.classList.add(onDoneClass);
+			}
+
+			try {
+				await fetch(url, { cache: 'no-store' });
+			} catch (_) {
+				// Ignore transient network errors
+			}
+
+			if (reloadAfter) {
+				setTimeout(() => {
+					window.location.reload();
+				}, 150);
+				return;
+			}
+
+			setTimeout(() => {
+				btn.disabled = false;
+				delete btn.dataset.busy;
+			}, LOCK_MS);
+		}
+
+		function bindButtons() {
+			document.querySelectorAll('#grid .slot-btn').forEach((btn, index) => {
+				btn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/reveal?index=' + index, btn, 'revealed', false);
+				}, { passive: false });
+			});
+
+			const winBtn = document.querySelector('.win-btn');
+			if (winBtn) {
+				winBtn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/win', winBtn, 'triggered', true);
+				}, { passive: false });
+			}
+
+			const fastMoneyBtn = document.querySelector('.fast-money-btn');
+			if (fastMoneyBtn) {
+				fastMoneyBtn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/fast-money', fastMoneyBtn, 'triggered', false);
+				}, { passive: false });
+			}
+
+			const strikeBtn = document.querySelector('.strike-btn');
+			if (strikeBtn) {
+				strikeBtn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/strike', strikeBtn, 'triggered', false);
+				}, { passive: false });
+			}
+		}
+
+		function applyBoardData(data) {
+			if (!data || data.version === lastVersion) return;
+			lastVersion = data.version;
+
+			const promptEl = document.getElementById('prompt-text');
+			if (promptEl) {
+				const rawPrompt = typeof data.prompt === 'string'
+					? data.prompt
+					: (typeof data.question === 'string' ? data.question : '');
+				promptEl.textContent = rawPrompt.trim();
+			}
+
+			const answers = Array.isArray(data.answers) ? data.answers : [];
+			const buttons = document.querySelectorAll('#grid .slot-btn');
+
+			buttons.forEach((btn, index) => {
+				const ansEl = btn.querySelector('.ans-text');
+				if (!ansEl) return;
+
+				const rawAnswer = answers[index];
+				const answer = typeof rawAnswer === 'string' ? rawAnswer.trim() : '';
+
+				ansEl.textContent = answer;
+				btn.classList.remove('revealed');
+			});
+		}
+
+		async function pollBoard() {
+			try {
+				const res = await fetch('/board-data', { cache: 'no-store' });
+				if (res.ok) {
+					const data = await res.json();
+					applyBoardData(data);
+				}
+			} catch (_) {
+				// Ignore transient disconnects while polling
+			}
+		}
+
+		bindButtons();
+		pollBoard();
+		setInterval(pollBoard, 300);
+	</script>
+</body>
+</html>

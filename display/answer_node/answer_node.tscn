@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://byqkfk88ikqkc"]
+
+[ext_resource type="Script" uid="uid://qks2kyexvwq6" path="res://display/answer_node/answer_node.gd" id="1_l6odh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6odh"]
+font_size = 122
+shadow_size = 21
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="AnswerNode" type="Node2D" unique_id=788960740]
+script = ExtResource("1_l6odh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1271199587]
+
+[node name="Label" type="Label" parent="." unique_id=1438990778]
+offset_left = -488.0
+offset_top = -100.0
+offset_right = 536.0
+offset_bottom = 141.0
+label_settings = SubResource("LabelSettings_l6odh")
+horizontal_alignment = 1

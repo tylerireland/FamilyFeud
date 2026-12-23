@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://do3b6banocbmg"]
+
+[ext_resource type="Script" uid="uid://deb20vl4ef730" path="res://game_manager/game_manager.gd" id="1_2631c"]
+[ext_resource type="PackedScene" uid="uid://cdvj2oi1egwco" path="res://display/display.tscn" id="1_mx6ys"]
+[ext_resource type="PackedScene" uid="uid://qp14sxjituxs" path="res://http_server/http_server.tscn" id="2_q7vcu"]
+[ext_resource type="PackedScene" uid="uid://biqrve85eqpt2" path="res://prompt_manager/prompt_manager.tscn" id="3_pnley"]
+
+[node name="GameManager" type="Node" unique_id=1630860097]
+script = ExtResource("1_2631c")
+
+[node name="Display" parent="." unique_id=2037787781 node_paths=PackedStringArray("prompt_manager") instance=ExtResource("1_mx6ys")]
+prompt_manager = NodePath("../PromptManager")
+
+[node name="HttpServer" parent="." unique_id=1263150561 node_paths=PackedStringArray("prompt_manager") instance=ExtResource("2_q7vcu")]
+prompt_manager = NodePath("../PromptManager")
+
+[node name="PromptManager" parent="." unique_id=396503952 instance=ExtResource("3_pnley")]
+file_path = "res://questions/prompts.txt"
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=742809847]

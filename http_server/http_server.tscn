@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://qp14sxjituxs"]
+
+[ext_resource type="Script" uid="uid://c18p1dtiwwhos" path="res://http_server/http_server.gd" id="1_kpkrv"]
+
+[node name="HttpServer" type="Node" unique_id=1263150561]
+script = ExtResource("1_kpkrv")

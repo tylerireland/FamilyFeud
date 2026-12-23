@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cf6p0ng2elwpp"]
+
+[ext_resource type="Script" uid="uid://wlmuv6y32h5a" path="res://fast_money_display/fast_money_value_node.gd" id="1_qlrft"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a2fia"]
+font_size = 90
+
+[node name="FastMoneyValueNode" type="Node2D" unique_id=2084818284]
+script = ExtResource("1_qlrft")
+
+[node name="Label" type="Label" parent="." unique_id=1886360517]
+offset_left = -488.0
+offset_top = -100.0
+offset_right = 536.0
+offset_bottom = 141.0
+text = "34"
+label_settings = SubResource("LabelSettings_a2fia")
+horizontal_alignment = 1
