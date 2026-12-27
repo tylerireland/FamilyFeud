@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cdvj2oi1egwco"]
+[gd_scene format=3 uid="uid://cdvj2oi1egwco"]
 
 [ext_resource type="Script" uid="uid://cem6mcyis7vmc" path="res://display/display.gd" id="1_64qyd"]
 [ext_resource type="Texture2D" uid="uid://3cskb6ltlomc" path="res://assets/GameBoard.png" id="2_fhfuc"]
@@ -13,10 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://mvexl8u6iwqj" path="res://assets/7.png" id="10_xn3et"]
 [ext_resource type="Texture2D" uid="uid://b85x32ojtx0ml" path="res://assets/8.png" id="11_wjotf"]
 
-[node name="Display" type="CanvasLayer"]
+[node name="Display" type="CanvasLayer" unique_id=1370964657]
 script = ExtResource("1_64qyd")
+metadata/_edit_vertical_guides_ = [1815.0, 999.0]
+metadata/_edit_horizontal_guides_ = [654.0, 42.0, 240.0]
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=81692024]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,8 +27,9 @@ offset_top = 2.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
-[node name="TextureRect" type="TextureRect" parent="Control"]
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=972738720]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,133 +37,142 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_fhfuc")
-expand_mode = 3
-stretch_mode = 6
+expand_mode = 1
+metadata/_edit_lock_ = true
 
-[node name="AnswerNodes" type="Control" parent="Control"]
-layout_mode = 3
+[node name="AnswerNodes" type="Control" parent="Control" unique_id=2111611424]
 anchors_preset = 0
+metadata/_edit_lock_ = true
 
-[node name="Answer1" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer1" parent="Control/AnswerNodes" unique_id=852617878 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.615
 anchor_top = 1.29
 anchor_right = 0.615
 anchor_bottom = 1.485
-offset_left = 454.0
-offset_top = 57.0
-offset_right = 454.0
-offset_bottom = 57.0
+offset_left = 556.0
+offset_top = 131.0
+offset_right = 556.0
+offset_bottom = 131.0
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("4_hxpuh")
+metadata/_edit_lock_ = true
 
-[node name="Answer2" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer2" parent="Control/AnswerNodes" unique_id=756033199 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 465.0
-offset_top = 271.0
-offset_right = 465.0
-offset_bottom = 271.0
+offset_left = 556.0
+offset_top = 338.0
+offset_right = 556.0
+offset_bottom = 338.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("4_dke27")
+metadata/_edit_lock_ = true
 
-[node name="Answer3" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer3" parent="Control/AnswerNodes" unique_id=827144426 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 450.0
-offset_top = 467.0
-offset_right = 450.0
-offset_bottom = 467.0
+offset_left = 556.0
+offset_top = 542.0
+offset_right = 556.0
+offset_bottom = 542.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("6_dior2")
+metadata/_edit_lock_ = true
 
-[node name="Answer4" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer4" parent="Control/AnswerNodes" unique_id=576711968 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 444.0
-offset_top = 674.0
-offset_right = 444.0
-offset_bottom = 674.0
+offset_left = 556.0
+offset_top = 748.0
+offset_right = 556.0
+offset_bottom = 748.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("7_ce8su")
+metadata/_edit_lock_ = true
 
-[node name="Answer5" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer5" parent="Control/AnswerNodes" unique_id=669510799 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1334.0
-offset_top = 58.0
-offset_right = 1334.0
-offset_bottom = 58.0
+offset_left = 1407.0
+offset_top = 131.0
+offset_right = 1407.0
+offset_bottom = 131.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("8_5kmat")
+metadata/_edit_lock_ = true
 
-[node name="Answer6" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer6" parent="Control/AnswerNodes" unique_id=2017209624 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1349.0
-offset_top = 257.0
-offset_right = 1349.0
-offset_bottom = 257.0
+offset_left = 1407.0
+offset_top = 338.0
+offset_right = 1407.0
+offset_bottom = 338.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("9_icw6y")
+metadata/_edit_lock_ = true
 
-[node name="Answer7" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer7" parent="Control/AnswerNodes" unique_id=1803784735 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1356.0
-offset_top = 461.0
-offset_right = 1356.0
-offset_bottom = 461.0
+offset_left = 1407.0
+offset_top = 542.0
+offset_right = 1407.0
+offset_bottom = 542.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("10_xn3et")
+metadata/_edit_lock_ = true
 
-[node name="Answer8" parent="Control/AnswerNodes" instance=ExtResource("3_55d3c")]
+[node name="Answer8" parent="Control/AnswerNodes" unique_id=1153103481 instance=ExtResource("3_55d3c")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1353.0
-offset_top = 679.0
-offset_right = 1353.0
-offset_bottom = 679.0
+offset_left = 1407.0
+offset_top = 748.0
+offset_right = 1407.0
+offset_bottom = 748.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 number_sprite = ExtResource("11_wjotf")
+metadata/_edit_lock_ = true
 
-[node name="RedXs" type="Control" parent="."]
-layout_mode = 3
+[node name="RedXs" type="Control" parent="Control" unique_id=644201677]
 anchors_preset = 0
-offset_top = 113.0
-offset_bottom = 113.0
+offset_left = 14.0
+offset_top = 105.0
+offset_right = 14.0
+offset_bottom = 105.0
+metadata/_edit_lock_ = true
 
-[node name="RedX1" type="TextureRect" parent="RedXs"]
-visible = false
+[node name="RedX1" type="TextureRect" parent="Control/RedXs" unique_id=1326326943]
 layout_mode = 0
 offset_left = -4.00001
 offset_top = 48.0
@@ -168,9 +180,9 @@ offset_right = 1076.0
 offset_bottom = 1128.0
 scale = Vector2(0.117876, 0.1602)
 texture = ExtResource("3_dior2")
+metadata/_edit_lock_ = true
 
-[node name="RedX2" type="TextureRect" parent="RedXs"]
-visible = false
+[node name="RedX2" type="TextureRect" parent="Control/RedXs" unique_id=905360543]
 layout_mode = 0
 offset_left = -6.00001
 offset_top = 249.0
@@ -178,9 +190,9 @@ offset_right = 1074.0
 offset_bottom = 1329.0
 scale = Vector2(0.117876, 0.1602)
 texture = ExtResource("3_dior2")
+metadata/_edit_lock_ = true
 
-[node name="RedX3" type="TextureRect" parent="RedXs"]
-visible = false
+[node name="RedX3" type="TextureRect" parent="Control/RedXs" unique_id=1021129087]
 layout_mode = 0
 offset_left = -4.00001
 offset_top = 456.0
@@ -188,3 +200,4 @@ offset_right = 1076.0
 offset_bottom = 1536.0
 scale = Vector2(0.117876, 0.1602)
 texture = ExtResource("3_dior2")
+metadata/_edit_lock_ = true

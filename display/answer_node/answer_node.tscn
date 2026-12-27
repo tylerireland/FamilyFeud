@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://byqkfk88ikqkc"]
+[gd_scene format=3 uid="uid://byqkfk88ikqkc"]
 
 [ext_resource type="Script" uid="uid://qks2kyexvwq6" path="res://display/answer_node/answer_node.gd" id="1_l6odh"]
 [ext_resource type="Texture2D" uid="uid://d0w0p4dn0qgch" path="res://assets/1.png" id="2_l6odh"]
@@ -8,18 +8,21 @@ font_size = 122
 shadow_size = 21
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="AnswerNode" type="Control"]
+[node name="AnswerNode" type="Control" unique_id=1596438989]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_l6odh")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TextureRect" type="TextureRect" parent="." unique_id=343142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_l6odh")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=82119643]
 layout_mode = 0
 offset_left = -488.0
 offset_top = -100.0
