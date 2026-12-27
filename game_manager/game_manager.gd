@@ -18,9 +18,6 @@ var fast_money_active := false
 const TOTAL_ROUNDS = 3
 var current_round = 1
 
-var team_one_points = 0
-var team_two_points = 0
-
 func _ready() -> void:
 	prompt_manager.reveal_answer.connect(on_reveal_answer)
 	prompt_manager.update_answers.connect(on_update_answers)
@@ -28,6 +25,8 @@ func _ready() -> void:
 	http_server.incorrect_answer.connect(on_incorrect_answer)
 	http_server.next_round.connect(on_next_round)
 	http_server.fast_money.connect(on_fast_money)
+	http_server.points_to_team_one.connect(on_points_to_team_one)
+	http_server.points_to_team_two.connect(on_points_to_team_two)
 	
 func on_reveal_answer(index : int):
 	if not audio_player.playing:
@@ -64,4 +63,10 @@ func on_fast_money():
 		add_child(fast_money_display)
 		display.queue_free()
 		fast_money_active = true
+
+func on_points_to_team_one():
+	display.give_points_to_team_one()
+	
+func on_points_to_team_two():
+	display.give_points_to_team_two()
 	

@@ -6,9 +6,10 @@ signal update_answers(prompt : Array)
 @export var file_path : String
 @onready var prompts : Array
 var current_prompt : Array[String]
+var used_prompts : Array[int]
 
 const board_version : int = 1
-var revealed_slots : Array[bool] = [false, false, false, false, false, false, false, false]	
+var revealed_slots : Array[bool] = [false, false, false, false, false, false, false, false]
 var board_payload : PackedByteArray
 
 const MAX_ELEMENTS = 17
@@ -57,7 +58,13 @@ func parse_csv():
 func get_random_prompt() -> Array[String]:
 	var random_prompt : Array[String]
 	if prompts.size() > 0:
-		var chosen_prompt : Variant = prompts[randi_range(0, prompts.size() - 1)]
+		var prompt_index = randi_range(0, prompts.size() - 1)
+		# Prevent duplicate prompts
+		while prompt_index in used_prompts:
+			prompt_index = randi_range(0, prompts.size() - 1)
+		used_prompts.push_back(prompt_index)
+		var chosen_prompt : Variant = prompts[prompt_index]
+		
 		if chosen_prompt is PackedStringArray:
 			random_prompt.assign(chosen_prompt)
 			# slice(1) send only the answers, not the prompt itself
@@ -65,7 +72,6 @@ func get_random_prompt() -> Array[String]:
 	return random_prompt
 	
 func reveal_slot(index : int):
-	revealed_slots[index] = true
 	reveal_answer.emit(index)
 	
 func get_prompt() -> Array[String]:
@@ -74,3 +80,4 @@ func get_prompt() -> Array[String]:
 func new_game():
 	current_prompt = get_random_prompt()
 	update_answers.emit(current_prompt)
+	revealed_slots = [false, false, false, false, false, false, false, false]

@@ -127,11 +127,17 @@
 			justify-content: center;
 			transition: transform 0.1s ease, filter 0.12s ease;
 		}
-		.action-btn.win-btn {
+		.action-btn.next-round-btn {
 			left: 7.8%;
 		}
 		.action-btn.fast-money-btn {
 			left: 18.2%;
+		}
+		.action-btn.team-one-btn {
+			left: 28.6%
+		}
+		.action-btn.team-two-btn {
+			left: 39.0%
 		}
 		.action-btn.strike-btn {
 			right: 5.5%;
@@ -173,8 +179,8 @@
 		</div>
 
 		<!-- Original 3 Action Buttons -->
-		<button type="button" class="action-btn win-btn" aria-label="Win">
-			<img src="/WinButton.png" alt="Win">
+		<button type="button" class="action-btn next-round-btn" aria-label="Next Round">
+			<img src="/NextRoundButton.png" alt="Next Round">
 		</button>
 
 		<button type="button" class="action-btn fast-money-btn" aria-label="Fast Money">
@@ -184,6 +190,15 @@
 		<button type="button" class="action-btn strike-btn" aria-label="Red X">
 			<img src="/RedXButton.png" alt="Red X">
 		</button>
+
+		<button type="button" class="action-btn team-one-btn" aria-label="Points To Team One">
+			<img src="/PointsToTeamOne.png" alt="Points To Team One">
+		</button>
+
+		<button type="button" class="action-btn team-two-btn" aria-label="Points To Team Two">
+			<img src="/PointsToTeamTwo.png" alt="Points To Team Two">
+		</button>
+
 	</div>
 
 	<script>
@@ -226,11 +241,11 @@
 				}, { passive: false });
 			});
 
-			const winBtn = document.querySelector('.win-btn');
-			if (winBtn) {
-				winBtn.addEventListener('pointerdown', (e) => {
+			const nextRoundBtn = document.querySelector('.next-round-btn');
+			if (nextRoundBtn) {
+				nextRoundBtn.addEventListener('pointerdown', (e) => {
 					e.preventDefault();
-					fireEndpoint('/win', winBtn, 'triggered', true);
+					fireEndpoint('/next-round', nextRoundBtn, 'triggered', true);
 				}, { passive: false });
 			}
 
@@ -247,6 +262,22 @@
 				strikeBtn.addEventListener('pointerdown', (e) => {
 					e.preventDefault();
 					fireEndpoint('/strike', strikeBtn, 'triggered', false);
+				}, { passive: false });
+			}
+
+			const teamOneBtn = document.querySelector('.team-one-btn');
+			if (teamOneBtn) {
+				teamOneBtn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/points-to-team-one', teamOneBtn, 'triggered', false);
+				}, { passive: false });
+			}
+
+			const teamTwoBtn = document.querySelector('.team-two-btn');
+			if (teamTwoBtn) {
+				teamTwoBtn.addEventListener('pointerdown', (e) => {
+					e.preventDefault();
+					fireEndpoint('/points-to-team-two', teamTwoBtn, 'triggered', false);
 				}, { passive: false });
 			}
 		}

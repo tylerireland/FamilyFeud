@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://mvexl8u6iwqj" path="res://assets/7.png" id="10_xn3et"]
 [ext_resource type="Texture2D" uid="uid://b85x32ojtx0ml" path="res://assets/8.png" id="11_wjotf"]
 [ext_resource type="Texture2D" uid="uid://ct2hp0qashlk5" path="res://assets/ScoreBox.png" id="13_ce8su"]
+[ext_resource type="LabelSettings" uid="uid://dngyckrbyogys" path="res://fast_money_display/fast_money_font.tres" id="14_5kmat"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ce8su"]
 font_size = 183
@@ -209,19 +210,94 @@ scale = Vector2(0.117876, 0.1602)
 texture = ExtResource("3_dior2")
 metadata/_edit_lock_ = true
 
-[node name="TotalScoreBox" type="TextureRect" parent="." unique_id=1265504291]
-offset_left = 280.0
-offset_top = 868.0
-offset_right = 502.0
-offset_bottom = 1073.0
+[node name="ScoreBox" type="Control" parent="Control" unique_id=1462437310]
+anchors_preset = 0
+offset_left = 791.0
+offset_top = 859.0
+offset_right = 831.0
+offset_bottom = 899.0
+
+[node name="TotalScoreBox" type="TextureRect" parent="Control/ScoreBox" unique_id=1265504291]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 205.0
 scale = Vector2(1.7845508, 0.97938275)
 texture = ExtResource("13_ce8su")
 
-[node name="TotalScoreLabel" type="Label" parent="." unique_id=867322248]
-offset_left = 315.0
-offset_top = 838.0
-offset_right = 629.0
-offset_bottom = 1088.0
+[node name="TotalScoreLabel" type="Label" parent="Control/ScoreBox" unique_id=867322248]
+layout_mode = 0
+offset_left = 34.0
+offset_top = -26.0
+offset_right = 348.0
+offset_bottom = 224.0
 text = "0"
 label_settings = SubResource("LabelSettings_ce8su")
 horizontal_alignment = 1
+
+[node name="TeamOneScoreBox" type="Control" parent="Control" unique_id=1822392319]
+anchors_preset = 0
+offset_left = 243.0
+offset_top = 850.0
+offset_right = 283.0
+offset_bottom = 890.0
+scale = Vector2(0.735, 0.735)
+
+[node name="TeamOneScoreBox" type="TextureRect" parent="Control/TeamOneScoreBox" unique_id=1461053464]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 205.0
+scale = Vector2(1.7845508, 0.97938275)
+texture = ExtResource("13_ce8su")
+
+[node name="TeamOneScoreLabel" type="Label" parent="Control/TeamOneScoreBox" unique_id=1546438116]
+layout_mode = 0
+offset_left = 36.0
+offset_top = -32.0
+offset_right = 350.0
+offset_bottom = 218.0
+text = "0"
+label_settings = SubResource("LabelSettings_ce8su")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Control/TeamOneScoreBox" unique_id=918801293]
+layout_mode = 0
+offset_left = -31.2925
+offset_top = 195.91847
+offset_right = 427.7075
+offset_bottom = 319.9185
+text = "TEAM ONE"
+label_settings = ExtResource("14_5kmat")
+
+[node name="TeamTwoScoreBox" type="Control" parent="Control" unique_id=122394086]
+anchors_preset = 0
+offset_left = 1380.0
+offset_top = 850.0
+offset_right = 1420.0
+offset_bottom = 890.0
+scale = Vector2(0.735, 0.735)
+
+[node name="TeamTwoScoreBox" type="TextureRect" parent="Control/TeamTwoScoreBox" unique_id=1219320441]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 205.0
+scale = Vector2(1.7845508, 0.97938275)
+texture = ExtResource("13_ce8su")
+
+[node name="TeamTwoScoreLabel" type="Label" parent="Control/TeamTwoScoreBox" unique_id=1201045155]
+layout_mode = 0
+offset_left = 36.0
+offset_top = -32.0
+offset_right = 350.0
+offset_bottom = 218.0
+text = "0"
+label_settings = SubResource("LabelSettings_ce8su")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Control/TeamTwoScoreBox" unique_id=1551111261]
+layout_mode = 0
+offset_left = -31.2925
+offset_top = 195.91847
+offset_right = 427.7075
+offset_bottom = 319.9185
+text = "TEAM TWO"
+label_settings = ExtResource("14_5kmat")

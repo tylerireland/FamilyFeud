@@ -4,6 +4,8 @@ signal player_buzz_in()
 signal incorrect_answer()
 signal next_round()
 signal fast_money()
+signal points_to_team_one()
+signal points_to_team_two()
 
 @export var prompt_manager: PromptManager
 
@@ -58,11 +60,17 @@ func _process(delta: float) -> void:
 			elif first_line.begins_with("GET /strike "):
 				incorrect_buzzer()
 			
-			elif first_line.begins_with("GET /win "):
+			elif first_line.begins_with("GET /next-round "):
 				on_next_round()
 			
 			elif first_line.begins_with("GET /fast-money "):
 				fast_money_round()
+			
+			elif first_line.begins_with("GET /points-to-team-one "):
+				give_points_to_team_one()
+				
+			elif first_line.begins_with("GET /points-to-team-two "):
+				give_points_to_team_two()
 				
 			# Player 1 buzzed
 			elif first_line.begins_with("GET /buzz1 "):
@@ -96,10 +104,14 @@ func _process(delta: float) -> void:
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/HostBackground.png"), "image/png")
 			elif first_line.begins_with("GET /RedXButton.png "):
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/RedXButton.png"), "image/png")
-			elif first_line.begins_with("GET /WinButton.png "):
-				send_response(client, FileAccess.get_file_as_bytes("res://assets/WinButton.png"), "image/png")
+			elif first_line.begins_with("GET /NextRoundButton.png "):
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/NextRoundButton.png"), "image/png")
 			elif first_line.begins_with("GET /FastMoneyButton.png "):
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/FastMoneyButton.png"), "image/png")
+			elif first_line.begins_with("GET /PointsToTeamOne.png "):
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/PointsToTeamOne.png"), "image/png")
+			elif first_line.begins_with("GET /PointsToTeamTwo.png "):
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/PointsToTeamTwo.png"), "image/png")	
 			else:
 				client.put_data("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n".to_utf8_buffer())
 				
@@ -114,6 +126,12 @@ func on_next_round():
 func fast_money_round():
 	fast_money.emit()
 
+func give_points_to_team_one():
+	points_to_team_one.emit()
+	
+func give_points_to_team_two():
+	points_to_team_two.emit()
+	
 func _lock_buzzer(player_num: int) -> void:
 	buzzer_locked = true
 	lock_timer = auto_reset_seconds

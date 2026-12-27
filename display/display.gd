@@ -5,19 +5,36 @@ class_name Display extends CanvasLayer
 @onready var answer_nodes: Control = $Control/AnswerNodes
 @onready var red_xs: Control = $Control/RedXs
 var total_xs : int = 0
-
-@onready var total_score_label: Label = $TotalScoreLabel
-
 var answers_updated : bool = false
 
-var running_total : int = 0
+@onready var total_score_label: Label = $Control/ScoreBox/TotalScoreLabel
+@onready var team_one_score_label: Label = $Control/TeamOneScoreBox/TeamOneScoreLabel
+@onready var team_two_score_label: Label = $Control/TeamTwoScoreBox/TeamTwoScoreLabel
 
+var running_total : int = 0
+var team_one_score : int = 0
+var team_two_score : int = 0
+
+func give_points_to_team_one():
+	team_one_score += running_total
+	running_total = 0
+	team_one_score_label.text = str(team_one_score)
+	total_score_label.text = str(running_total)
+
+func give_points_to_team_two():
+	team_two_score += running_total
+	running_total = 0
+	team_two_score_label.text = str(team_two_score)
+	total_score_label.text = str(running_total)
+	
 func set_text(index : int, text : String) -> void:
 	var node : AnswerNode = answer_nodes.get_child(index)
 	if node:
 		node.set_text(text)
 	
 func reveal_answer(index : int) -> void:
+	if prompt_manager.revealed_slots[index] == false:
+		prompt_manager.revealed_slots[index] = true
 	var node : AnswerNode = answer_nodes.get_child(index)
 	if node:
 		node.reveal()

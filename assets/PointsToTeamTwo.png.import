@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duglmm1yq55q2"
-path="res://.godot/imported/PointsToTeamTwoButton.png-ccc23aa810b6f204e045d3cab4c91067.ctex"
+uid="uid://tccoxk7pk8j7"
+path="res://.godot/imported/PointsToTeamTwo.png-ead44d7d0a3883dc12b633485e5e6de0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PointsToTeamTwoButton.png"
-dest_files=["res://.godot/imported/PointsToTeamTwoButton.png-ccc23aa810b6f204e045d3cab4c91067.ctex"]
+source_file="res://assets/PointsToTeamTwo.png"
+dest_files=["res://.godot/imported/PointsToTeamTwo.png-ead44d7d0a3883dc12b633485e5e6de0.ctex"]
 
 [params]
 
