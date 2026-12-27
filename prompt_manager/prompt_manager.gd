@@ -66,6 +66,7 @@ func get_random_prompt() -> Array[String]:
 		var chosen_prompt : Variant = prompts[randi_range(0, prompts.size() - 1)]
 		if chosen_prompt is Array:
 			random_prompt.assign(chosen_prompt)
+			# slice(1) send only the answers, not the prompt itself
 			update_answers.emit.call_deferred(random_prompt.slice(1))
 	return random_prompt
 	

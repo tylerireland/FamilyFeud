@@ -13,6 +13,8 @@ const win_music = preload("res://assets/sounds/family-feud-win-sound-effect.mp3"
 const intro_music = preload("res://assets/sounds/intro-family-feud.mp3")
 const buzz_in_sound = preload("res://assets/sounds/family-feud-answer-buzzer.mp3")
 
+var fast_money_active := false
+
 func _ready() -> void:
 	prompt_manager.reveal_answer.connect(on_reveal_answer)
 	prompt_manager.update_answers.connect(on_update_answers)
@@ -42,15 +44,18 @@ func on_buzzer_pressed():
 		audio_player.play()
 
 func on_game_over():
-	if not audio_player.playing:
-		audio_player.stream = win_music
-		audio_player.play()
-		
-		display.reset()
-		prompt_manager.new_game()
+	if not fast_money_active:
+		if not audio_player.playing:
+			audio_player.stream = win_music
+			audio_player.play()
+			
+			display.reset()
+			prompt_manager.new_game()
 
 func on_fast_money():
-	var fast_money_display = FAST_MONEY_DISPLAY_NODE.instantiate()
-	add_child(fast_money_display)
-	display.queue_free()
+	if not fast_money_active:
+		var fast_money_display = FAST_MONEY_DISPLAY_NODE.instantiate()
+		add_child(fast_money_display)
+		display.queue_free()
+		fast_money_active = true
 	

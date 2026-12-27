@@ -2,8 +2,8 @@ class_name Display extends CanvasLayer
 
 @export var prompt_manager : PromptManager
 # Called when the node enters the scene tree for the first time.
-@onready var answer_nodes: Node2D = $AnswerNodes
-@onready var red_xs: Node2D = $RedXs
+@onready var answer_nodes: Control = $Control/AnswerNodes
+@onready var red_xs: Control = $RedXs
 var total_xs : int = 0
 
 var answers_updated : bool = false
@@ -24,7 +24,8 @@ func update_answers(answers : Array[String]) -> void:
 			print("Invalid answer count")
 			return
 			
-		for i in range(answers.size()-1):
+		for i in range(answers.size()):
+			print(i)
 			var node : AnswerNode = answer_nodes.get_child(i)
 			var answer = answers[i]
 			node.set_text(answer)

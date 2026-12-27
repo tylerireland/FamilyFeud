@@ -1,9 +1,10 @@
-class_name AnswerNode extends Node2D
+class_name AnswerNode extends Control
+
 
 @export var number_sprite : Texture2D
-@export var position_marker : Marker2D
-@onready var sprite: Sprite2D = $Sprite2D
+
 @onready var text_label: Label = $Label
+@onready var sprite: TextureRect = $TextureRect
 
 var revealed : bool = false
 
@@ -11,8 +12,6 @@ var revealed : bool = false
 func _ready() -> void:	
 	if number_sprite:
 		sprite.texture = number_sprite
-	if position_marker:
-		position = position_marker.position
 		
 	sprite.visible = false
 	text_label.visible = false

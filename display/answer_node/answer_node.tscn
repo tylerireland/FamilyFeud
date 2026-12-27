@@ -1,18 +1,26 @@
-[gd_scene format=3 uid="uid://byqkfk88ikqkc"]
+[gd_scene load_steps=4 format=3 uid="uid://byqkfk88ikqkc"]
 
 [ext_resource type="Script" uid="uid://qks2kyexvwq6" path="res://display/answer_node/answer_node.gd" id="1_l6odh"]
+[ext_resource type="Texture2D" uid="uid://d0w0p4dn0qgch" path="res://assets/1.png" id="2_l6odh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l6odh"]
 font_size = 122
 shadow_size = 21
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="AnswerNode" type="Node2D" unique_id=788960740]
+[node name="AnswerNode" type="Control"]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_l6odh")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1271199587]
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_l6odh")
 
-[node name="Label" type="Label" parent="." unique_id=1438990778]
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
 offset_left = -488.0
 offset_top = -100.0
 offset_right = 536.0
