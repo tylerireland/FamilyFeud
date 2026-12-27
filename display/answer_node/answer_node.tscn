@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" uid="uid://qks2kyexvwq6" path="res://display/answer_node/answer_node.gd" id="1_l6odh"]
 [ext_resource type="Texture2D" uid="uid://d0w0p4dn0qgch" path="res://assets/1.png" id="2_l6odh"]
+[ext_resource type="Texture2D" uid="uid://ct2hp0qashlk5" path="res://assets/ScoreBox.png" id="3_sdvut"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l6odh"]
-font_size = 122
+font_size = 150
 shadow_size = 21
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdvut"]
+font_size = 150
+outline_color = Color(0, 0, 0, 1)
 
 [node name="AnswerNode" type="Control" unique_id=1596438989]
 layout_mode = 3
@@ -26,7 +31,30 @@ texture = ExtResource("2_l6odh")
 layout_mode = 0
 offset_left = -488.0
 offset_top = -100.0
-offset_right = 536.0
-offset_bottom = 141.0
+offset_right = 288.0
+offset_bottom = 106.0
 label_settings = SubResource("LabelSettings_l6odh")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ScoreBox" type="TextureRect" parent="." unique_id=1760134894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 296.53
+offset_top = -101.955
+offset_right = 518.53015
+offset_bottom = 103.045
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_sdvut")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=652126620]
+layout_mode = 0
+offset_left = 301.0
+offset_top = -102.0
+offset_right = 511.0
+offset_bottom = 103.0
+label_settings = SubResource("LabelSettings_sdvut")
 horizontal_alignment = 1

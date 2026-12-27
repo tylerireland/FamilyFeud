@@ -12,6 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://dpov52jgu8opy" path="res://assets/6.png" id="9_icw6y"]
 [ext_resource type="Texture2D" uid="uid://mvexl8u6iwqj" path="res://assets/7.png" id="10_xn3et"]
 [ext_resource type="Texture2D" uid="uid://b85x32ojtx0ml" path="res://assets/8.png" id="11_wjotf"]
+[ext_resource type="Texture2D" uid="uid://ct2hp0qashlk5" path="res://assets/ScoreBox.png" id="13_ce8su"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ce8su"]
+font_size = 183
 
 [node name="Display" type="CanvasLayer" unique_id=1370964657]
 script = ExtResource("1_64qyd")
@@ -173,6 +177,7 @@ offset_bottom = 105.0
 metadata/_edit_lock_ = true
 
 [node name="RedX1" type="TextureRect" parent="Control/RedXs" unique_id=1326326943]
+visible = false
 layout_mode = 0
 offset_left = -4.00001
 offset_top = 48.0
@@ -183,6 +188,7 @@ texture = ExtResource("3_dior2")
 metadata/_edit_lock_ = true
 
 [node name="RedX2" type="TextureRect" parent="Control/RedXs" unique_id=905360543]
+visible = false
 layout_mode = 0
 offset_left = -6.00001
 offset_top = 249.0
@@ -193,6 +199,7 @@ texture = ExtResource("3_dior2")
 metadata/_edit_lock_ = true
 
 [node name="RedX3" type="TextureRect" parent="Control/RedXs" unique_id=1021129087]
+visible = false
 layout_mode = 0
 offset_left = -4.00001
 offset_top = 456.0
@@ -201,3 +208,20 @@ offset_bottom = 1536.0
 scale = Vector2(0.117876, 0.1602)
 texture = ExtResource("3_dior2")
 metadata/_edit_lock_ = true
+
+[node name="TotalScoreBox" type="TextureRect" parent="." unique_id=1265504291]
+offset_left = 280.0
+offset_top = 868.0
+offset_right = 502.0
+offset_bottom = 1073.0
+scale = Vector2(1.7845508, 0.97938275)
+texture = ExtResource("13_ce8su")
+
+[node name="TotalScoreLabel" type="Label" parent="." unique_id=867322248]
+offset_left = 315.0
+offset_top = 838.0
+offset_right = 629.0
+offset_bottom = 1088.0
+text = "0"
+label_settings = SubResource("LabelSettings_ce8su")
+horizontal_alignment = 1

@@ -3,10 +3,14 @@ class_name Display extends CanvasLayer
 @export var prompt_manager : PromptManager
 # Called when the node enters the scene tree for the first time.
 @onready var answer_nodes: Control = $Control/AnswerNodes
-@onready var red_xs: Control = $RedXs
+@onready var red_xs: Control = $Control/RedXs
 var total_xs : int = 0
 
+@onready var total_score_label: Label = $TotalScoreLabel
+
 var answers_updated : bool = false
+
+var running_total : int = 0
 
 func set_text(index : int, text : String) -> void:
 	var node : AnswerNode = answer_nodes.get_child(index)
@@ -17,19 +21,29 @@ func reveal_answer(index : int) -> void:
 	var node : AnswerNode = answer_nodes.get_child(index)
 	if node:
 		node.reveal()
+	running_total += node.score_label.text.to_int()
+	total_score_label.text = str(running_total)
 		
 func update_answers(answers : Array[String]) -> void:
 	if not answers_updated:
-		if answers.is_empty() or answers.size() != answer_nodes.get_child_count():
+		if answers.is_empty() or answers.size() != (answer_nodes.get_child_count() * 2): # count * 2 because the answers lists contains the answer and the score
 			print("Invalid answer count")
 			return
-			
-		for i in range(answers.size()):
-			print(i)
+		
+		# Set Answers
+		var answer_array = answers.slice(0, answers.size(), 2)
+		for i in range(answer_array.size()):
 			var node : AnswerNode = answer_nodes.get_child(i)
-			var answer = answers[i]
+			var answer = answer_array[i]
 			node.set_text(answer)
 		
+		# Set scores
+		var score_array = answers.slice(1, answers.size(), 2)
+		for i in range(score_array.size()):
+			var node : AnswerNode = answer_nodes.get_child(i)
+			var score = score_array[i]
+			node.set_score(score)
+			
 		answers_updated = true
 		
 func incorrect_answer():
@@ -38,6 +52,8 @@ func incorrect_answer():
 		total_xs += 1
 
 func reset():
+	total_score_label.text = "0"
+	running_total = 0
 	answers_updated = false
 	total_xs = 0
 	for x in red_xs.get_children():

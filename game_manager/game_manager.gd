@@ -15,12 +15,18 @@ const buzz_in_sound = preload("res://assets/sounds/family-feud-answer-buzzer.mp3
 
 var fast_money_active := false
 
+const TOTAL_ROUNDS = 3
+var current_round = 1
+
+var team_one_points = 0
+var team_two_points = 0
+
 func _ready() -> void:
 	prompt_manager.reveal_answer.connect(on_reveal_answer)
 	prompt_manager.update_answers.connect(on_update_answers)
 	http_server.player_buzz_in.connect(on_buzzer_pressed)
 	http_server.incorrect_answer.connect(on_incorrect_answer)
-	http_server.game_over.connect(on_game_over)
+	http_server.next_round.connect(on_next_round)
 	http_server.fast_money.connect(on_fast_money)
 	
 func on_reveal_answer(index : int):
@@ -43,7 +49,7 @@ func on_buzzer_pressed():
 		audio_player.stream = buzz_in_sound
 		audio_player.play()
 
-func on_game_over():
+func on_next_round():
 	if not fast_money_active:
 		if not audio_player.playing:
 			audio_player.stream = win_music

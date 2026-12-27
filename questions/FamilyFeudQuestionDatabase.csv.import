@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://df6tf6oiv1v5j"
+
+[deps]
+
+files=["res://questions/FamilyFeudQuestionDatabase.7.translation", "res://questions/FamilyFeudQuestionDatabase.68.translation", "res://questions/FamilyFeudQuestionDatabase.13.translation", "res://questions/FamilyFeudQuestionDatabase.26.translation", "res://questions/FamilyFeudQuestionDatabase.3.translation", "res://questions/FamilyFeudQuestionDatabase.5.translation"]
+
+source_file="res://questions/FamilyFeudQuestionDatabase.csv"
+dest_files=["res://questions/FamilyFeudQuestionDatabase.7.translation", "res://questions/FamilyFeudQuestionDatabase.68.translation", "res://questions/FamilyFeudQuestionDatabase.13.translation", "res://questions/FamilyFeudQuestionDatabase.26.translation", "res://questions/FamilyFeudQuestionDatabase.3.translation", "res://questions/FamilyFeudQuestionDatabase.5.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

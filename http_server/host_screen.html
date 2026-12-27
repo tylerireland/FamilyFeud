@@ -34,51 +34,85 @@
 			background-size: 100% 100%;
 			background-repeat: no-repeat;
 		}
-		/* Positioned directly over the 8 blue rectangles in your image */
-		.slots-grid {
+
+		/* Top prompt box */
+		.prompt-box {
 			position: absolute;
-			top: 3.8%;
+			top: 2.5%;
 			left: 7.8%;
 			width: 86.7%;
-			height: 73.8%;
+			height: 12%;
+			background: linear-gradient(180deg, #1b5fc9 0%, #0d3a8a 100%);
+			border: 3px solid #7ab3ff;
+			border-radius: 14px;
+			box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.7);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 0.4% 2%;
+			overflow: hidden;
+		}
+		.prompt-text {
+			color: #ffffff;
+			font-size: clamp(12px, 1.8vw, 25px);
+			font-weight: 800;
+			line-height: 1.15;
+			text-transform: uppercase;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			word-break: break-word;
+		}
+
+		/* Compact 8-answer grid */
+		.slots-grid {
+			position: absolute;
+			top: 17.5%;
+			left: 12%;
+			width: 76%;
+			height: 42%;
 			display: grid;
 			/* 2 columns ordered top-to-bottom (1-4 left, 5-8 right) */
 			grid-template-columns: 1fr 1fr;
 			grid-template-rows: repeat(4, 1fr);
 			grid-auto-flow: column;
-			column-gap: 2.3%;
-			row-gap: 3.1%;
+			column-gap: 2.5%;
+			row-gap: 4%;
 		}
 		.slot-btn {
 			width: 100%;
 			height: 100%;
-			background: transparent;
-			border: none;
+			background: rgba(13, 58, 138, 0.65);
+			border: 2px solid rgba(122, 179, 255, 0.6);
+			border-radius: 8px;
 			color: white;
-			font-size: clamp(14px, 2.3vw, 30px);
+			font-size: clamp(11px, 1.45vw, 20px);
 			font-weight: 900;
 			text-transform: uppercase;
-			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+			text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
 			cursor: pointer;
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			padding: 0 5%;
+			padding: 0 4%;
 			transition: background-color 0.12s ease, transform 0.08s ease;
 		}
-		/* Subtle highlight when hovering or tapping a slot */
 		.slot-btn:hover {
-			background-color: rgba(255, 255, 255, 0.14);
+			background-color: rgba(255, 255, 255, 0.18);
 		}
 		.slot-btn:active {
 			transform: scale(0.98);
 		}
-		/* Visual indicator after the host has already revealed that answer */
 		.slot-btn.revealed {
-			background-color: rgba(0, 0, 0, 0.45);
+			background-color: rgba(0, 0, 0, 0.65);
+			border-color: #ffd700;
 			color: #ffd700;
 		}
-		/* Bottom corners for Win, Fast Money, and Red X */
+
+		/* Original bottom buttons */
 		.action-btn {
 			position: absolute;
 			bottom: 2.2%;
@@ -117,43 +151,17 @@
 		.action-btn.triggered {
 			filter: brightness(0.75);
 		}
-		/* Blue prompt question box centered between Fast Money and Red X */
-		.prompt-box {
-			position: absolute;
-			bottom: 2.2%;
-			left: 29%;
-			right: 16.8%;
-			height: 16%;
-			background: linear-gradient(180deg, #1b5fc9 0%, #0d3a8a 100%);
-			border: 3px solid #7ab3ff;
-			border-radius: 14px;
-			box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.7);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			text-align: center;
-			padding: 0.6% 2.2%;
-			overflow: hidden;
-		}
-		.prompt-text {
-			color: #ffffff;
-			font-size: clamp(12px, 1.85vw, 26px);
-			font-weight: 800;
-			line-height: 1.2;
-			text-transform: uppercase;
-			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
-			display: -webkit-box;
-			-webkit-line-clamp: 2;
-			-webkit-box-orient: vertical;
-			overflow: hidden;
-			word-break: break-word;
-		}
 	</style>
 </head>
 <body>
 	<div class="board-container">
+		<!-- Top Prompt Box -->
+		<div class="prompt-box">
+			<span class="prompt-text" id="prompt-text">WAITING FOR PROMPT...</span>
+		</div>
+
+		<!-- Compact 8 Answer Slots -->
 		<div class="slots-grid" id="grid">
-			<!-- 8 transparent buttons aligned over the blue rectangles (1-4 left column, 5-8 right column) -->
 			<button type="button" class="slot-btn"><span class="ans-text">ANSWER ONE</span></button>
 			<button type="button" class="slot-btn"><span class="ans-text">ANSWER TWO</span></button>
 			<button type="button" class="slot-btn"><span class="ans-text">ANSWER THREE</span></button>
@@ -164,6 +172,7 @@
 			<button type="button" class="slot-btn"><span class="ans-text">ANSWER EIGHT</span></button>
 		</div>
 
+		<!-- Original 3 Action Buttons -->
 		<button type="button" class="action-btn win-btn" aria-label="Win">
 			<img src="/WinButton.png" alt="Win">
 		</button>
@@ -171,10 +180,6 @@
 		<button type="button" class="action-btn fast-money-btn" aria-label="Fast Money">
 			<img src="/FastMoneyButton.png" alt="Fast Money">
 		</button>
-
-		<div class="prompt-box">
-			<span class="prompt-text" id="prompt-text">WAITING FOR PROMPT...</span>
-		</div>
 
 		<button type="button" class="action-btn strike-btn" aria-label="Red X">
 			<img src="/RedXButton.png" alt="Red X">

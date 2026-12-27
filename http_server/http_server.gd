@@ -2,7 +2,7 @@ class_name HttpServer extends Node
 
 signal player_buzz_in()
 signal incorrect_answer()
-signal game_over()
+signal next_round()
 signal fast_money()
 
 @export var prompt_manager: PromptManager
@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 				incorrect_buzzer()
 			
 			elif first_line.begins_with("GET /win "):
-				win_game()
+				on_next_round()
 			
 			elif first_line.begins_with("GET /fast-money "):
 				fast_money_round()
@@ -93,7 +93,7 @@ func _process(delta: float) -> void:
 			elif first_line.begins_with("GET /BlueButton.png "):
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/BlueButton.png"), "image/png")
 			elif first_line.begins_with("GET /HostBackground.png "):
-				send_response(client, FileAccess.get_file_as_bytes("res://assets/GameBoard.png"), "image/png")
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/HostBackground.png"), "image/png")
 			elif first_line.begins_with("GET /RedXButton.png "):
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/RedXButton.png"), "image/png")
 			elif first_line.begins_with("GET /WinButton.png "):
@@ -108,8 +108,8 @@ func _process(delta: float) -> void:
 func incorrect_buzzer():
 	incorrect_answer.emit()
 
-func win_game():
-	game_over.emit()
+func on_next_round():
+	next_round.emit()
 
 func fast_money_round():
 	fast_money.emit()
