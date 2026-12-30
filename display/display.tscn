@@ -18,6 +18,11 @@
 [sub_resource type="LabelSettings" id="LabelSettings_ce8su"]
 font_size = 183
 
+[sub_resource type="LabelSettings" id="LabelSettings_5kmat"]
+font_size = 228
+outline_size = 130
+outline_color = Color(0.9254902, 0.43137255, 0.015686275, 1)
+
 [node name="Display" type="CanvasLayer" unique_id=1370964657]
 script = ExtResource("1_64qyd")
 metadata/_edit_vertical_guides_ = [1815.0, 999.0]
@@ -301,3 +306,14 @@ offset_right = 427.7075
 offset_bottom = 319.9185
 text = "TEAM TWO"
 label_settings = ExtResource("14_5kmat")
+
+[node name="TeamButtonPressLabel" type="Label" parent="." unique_id=2041313405]
+visible = false
+offset_left = 189.0
+offset_top = 193.0
+offset_right = 1757.8833
+offset_bottom = 621.0
+text = "TEAM ONE"
+label_settings = SubResource("LabelSettings_5kmat")
+horizontal_alignment = 1
+autowrap_mode = 3

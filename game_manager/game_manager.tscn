@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cdvj2oi1egwco" path="res://display/display.tscn" id="1_mx6ys"]
 [ext_resource type="PackedScene" uid="uid://qp14sxjituxs" path="res://http_server/http_server.tscn" id="2_q7vcu"]
 [ext_resource type="PackedScene" uid="uid://biqrve85eqpt2" path="res://prompt_manager/prompt_manager.tscn" id="3_pnley"]
+[ext_resource type="PackedScene" uid="uid://bj0hdrrnc6670" path="res://UdpListener/udp_listener.tscn" id="5_03pqa"]
 
 [node name="GameManager" type="Node" unique_id=2051182315]
 script = ExtResource("1_2631c")
@@ -18,3 +19,6 @@ prompt_manager = NodePath("../PromptManager")
 file_path = "res://questions/FamilyFeudQuestionDatabase.csv"
 
 [node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1345707854]
+volume_db = 12.0
+
+[node name="UdpListener" parent="." unique_id=588044545 instance=ExtResource("5_03pqa")]

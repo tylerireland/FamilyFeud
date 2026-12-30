@@ -10,6 +10,7 @@ var answers_updated : bool = false
 @onready var total_score_label: Label = $Control/ScoreBox/TotalScoreLabel
 @onready var team_one_score_label: Label = $Control/TeamOneScoreBox/TeamOneScoreLabel
 @onready var team_two_score_label: Label = $Control/TeamTwoScoreBox/TeamTwoScoreLabel
+@onready var team_button_press_label: Label = $TeamButtonPressLabel
 
 var running_total : int = 0
 var team_one_score : int = 0
@@ -68,6 +69,24 @@ func incorrect_answer():
 		red_xs.get_child(total_xs).visible = true
 		total_xs += 1
 
+func team_button_pressed(team_name : String):
+	team_button_press_label.text = "Team " + team_name
+	team_button_press_label.visible = true
+	team_button_press_label.pivot_offset = team_button_press_label.size * 0.5
+	team_button_press_label.scale = Vector2.ONE
+
+	var t := create_tween()
+	for i in range(3):
+		t.set_trans(Tween.TRANS_QUAD)
+		t.set_ease(Tween.EASE_OUT)
+		t.tween_property(team_button_press_label, "scale", Vector2.ONE * 1.25, 0.25)
+		t.set_ease(Tween.EASE_IN)
+		t.tween_property(team_button_press_label, "scale", Vector2.ONE, 0.25)
+	
+	t.finished.connect(func() -> void:
+		team_button_press_label.visible = false
+	, CONNECT_ONE_SHOT)
+	
 func reset():
 	total_score_label.text = "0"
 	running_total = 0

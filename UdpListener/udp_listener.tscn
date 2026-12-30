@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bj0hdrrnc6670"]
+
+[ext_resource type="Script" uid="uid://ccyjbev5mn71b" path="res://UdpListener/udp_listener.gd" id="1_vfeit"]
+
+[node name="UdpListener" type="Node" unique_id=588044545]
+script = ExtResource("1_vfeit")

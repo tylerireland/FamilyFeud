@@ -65,6 +65,8 @@ func _process(delta: float) -> void:
 			
 			elif first_line.begins_with("GET /fast-money "):
 				fast_money_round()
+				var html := FileAccess.get_file_as_string("res://http_server/fast_money_host_screen_round_one.html").to_utf8_buffer()
+				send_response(client, html, "text/html; charset=utf-8")
 			
 			elif first_line.begins_with("GET /points-to-team-one "):
 				give_points_to_team_one()
@@ -111,7 +113,11 @@ func _process(delta: float) -> void:
 			elif first_line.begins_with("GET /PointsToTeamOne.png "):
 				send_response(client, FileAccess.get_file_as_bytes("res://assets/PointsToTeamOne.png"), "image/png")
 			elif first_line.begins_with("GET /PointsToTeamTwo.png "):
-				send_response(client, FileAccess.get_file_as_bytes("res://assets/PointsToTeamTwo.png"), "image/png")	
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/PointsToTeamTwo.png"), "image/png")
+			elif first_line.begins_with("GET /FastMoneyHostScreenRoundOne.png "):
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/FastMoneyHostScreenRoundOne.png"), "image/png")
+			elif first_line.begins_with("GET /FastMoneyHostScreenRoundTwo.png "):
+				send_response(client, FileAccess.get_file_as_bytes("res://assets/FastMoneyHostScreenRoundTwo.png"), "image/png")
 			else:
 				client.put_data("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n".to_utf8_buffer())
 				

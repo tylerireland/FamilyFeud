@@ -1,4 +1,4 @@
-class_name FastMoneyValueNode extends Node2D
+class_name FastMoneyValueNode extends Control
 
 signal update_total(value)
 

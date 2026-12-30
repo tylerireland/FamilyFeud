@@ -5,14 +5,17 @@
 [sub_resource type="LabelSettings" id="LabelSettings_a2fia"]
 font_size = 90
 
-[node name="FastMoneyValueNode" type="Node2D" unique_id=2084818284]
+[node name="FastMoneyValueNode" type="Control" unique_id=674427070]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_qlrft")
 
 [node name="Label" type="Label" parent="." unique_id=1886360517]
-offset_left = -488.0
-offset_top = -100.0
-offset_right = 536.0
-offset_bottom = 141.0
-text = "34"
+layout_mode = 0
+offset_left = -110.0
+offset_top = -90.0
+offset_right = 113.0
+offset_bottom = 89.0
 label_settings = SubResource("LabelSettings_a2fia")
 horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,4 +1,4 @@
-class_name FastMoneyAnswerNode extends Node2D
+class_name FastMoneyAnswerNode extends Control
 
 @export var position_marker : Marker2D
 @onready var text_label: Label = $Labels

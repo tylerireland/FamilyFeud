@@ -4,6 +4,7 @@ class_name GameManager extends Node
 @onready var http_server: HttpServer = $HttpServer
 @onready var prompt_manager: PromptManager = $PromptManager
 @onready var audio_player: AudioStreamPlayer2D = $AudioPlayer
+@onready var udp_listener: UdpListener = $UdpListener
 
 const FAST_MONEY_DISPLAY_NODE = preload("res://fast_money_display/fast_money_display.tscn")
 
@@ -27,6 +28,8 @@ func _ready() -> void:
 	http_server.fast_money.connect(on_fast_money)
 	http_server.points_to_team_one.connect(on_points_to_team_one)
 	http_server.points_to_team_two.connect(on_points_to_team_two)
+	udp_listener.team_one_button_pressed.connect(on_team_one_button_pressed)
+	udp_listener.team_two_button_pressed.connect(on_team_two_button_pressed)
 	
 func on_reveal_answer(index : int):
 	if not audio_player.playing:
@@ -61,6 +64,7 @@ func on_fast_money():
 	if not fast_money_active:
 		var fast_money_display = FAST_MONEY_DISPLAY_NODE.instantiate()
 		add_child(fast_money_display)
+		fast_money_display.timer_timeout.connect(on_fast_money_countdown_timeout)
 		display.queue_free()
 		fast_money_active = true
 
@@ -69,4 +73,20 @@ func on_points_to_team_one():
 	
 func on_points_to_team_two():
 	display.give_points_to_team_two()
+
+func on_team_one_button_pressed():
+	if not audio_player.playing:
+		audio_player.stream = buzz_in_sound
+		audio_player.play()
+		display.team_button_pressed("One")
 	
+func on_team_two_button_pressed():
+	if not audio_player.playing:
+		audio_player.stream = buzz_in_sound
+		audio_player.play()
+		display.team_button_pressed("Two")
+
+func on_fast_money_countdown_timeout():
+	if not audio_player.playing:
+		audio_player.stream = wrong_answer_buzzer_sound
+		audio_player.play()
